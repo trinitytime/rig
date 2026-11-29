@@ -9,7 +9,7 @@
   },
   "exports": "./src/index.ts",
    "scripts": {
-    "build": "tsdown src/index.ts --dts && write-publish-package && copy-publish-files",
+    "build": "rig-build build",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
