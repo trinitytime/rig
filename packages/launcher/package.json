@@ -4,7 +4,7 @@
   "private": true,
   "description": "Rig launcher: installs dependencies if needed, then starts core with the bundled bun",
   "bin": {
-    "rig": "launcher.mjs"
+    "rigx": "launcher.mjs"
   },
   "type": "module",
   "scripts": {
