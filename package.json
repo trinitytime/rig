@@ -15,6 +15,8 @@
     "release": "changeset version && git add .changeset packages && git commit -m 'chore: 버전 업데이트' && git push",
     "dev": "npm run dev -w @rig-works/core",
     "start": "node packages/launcher/launcher.mjs",
+    "format:pkg": "sort-package-json \"package.json\" \"packages/*/package.json\"",
+    "check:pkg": "sort-package-json --check \"package.json\" \"packages/*/package.json\"",
     "outdated": "find . -type f -name 'package.json' -not -path './.git/*' -not -path '*/node_modules/*' -execdir ncu --upgrade \\;"
   },
   "devDependencies": {
@@ -27,6 +29,7 @@
     "npm-check-updates": "^23.1.1",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "sort-package-json": "^4.1.0",
     "tsdown": "^0.23.7",
     "typescript": "next"
   },
