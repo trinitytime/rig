@@ -37,6 +37,8 @@ export default plugin
 
 ## 화면 정의
 
+타입 `DashboardPage`, `DashboardItem`, `DashboardMenuItem` 등은 패키지에서 내보냅니다. `import type { DashboardPage } from '@rig-works/dashboard'`로 가져와 쓸 수 있습니다.
+
 ### 화면 (`dashboard:page`)
 
 - 공간: `dashboard:page`
@@ -233,4 +235,3 @@ ctx.signal.on('myplugin:hello:enabled', (e) => {
 ## 제한
 
 - 사이드바 하위 메뉴, 화면 안의 탭, 컨트롤의 즉시 검증(서버 측)은 지원하지 않습니다.
-- 타입 정의(`DashboardPage`, `DashboardItem` 등)는 `src/types.ts`에 있지만 패키지에서 내보내지는 않습니다. 지금은 JSON 형태로 작성하세요.
