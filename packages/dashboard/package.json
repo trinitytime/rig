@@ -3,14 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "description": "Rig plugin: renders declarative plugin UI pages from the shared \"ui\" space (dashboard)",
-  "files": [
-    "src/rig-ui.css",
-    "src/client.js"
-  ],
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": {
-    "build": "tsdown src/index.ts --dts && write-publish-package && copy-publish-files",
+    "build": "rig-build build",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
