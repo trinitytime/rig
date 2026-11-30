@@ -125,4 +125,5 @@ const plugin: RigPlugin = (ctx) => {
     clients.clear()
   }
 }
+export type * from './types.ts'
 export default plugin
