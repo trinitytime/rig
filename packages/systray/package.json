@@ -3,17 +3,14 @@
   "version": "0.0.0",
   "description": "Rig plugin: system tray menu built from the shared \"tray\" space (systray)",
   "license": "MIT",
-  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/systray"
   },
-  "engines": {
-    "node": ">=22.18"
-  },
+  "type": "module",
   "exports": "./src/index.ts",
-   "scripts": {
+  "scripts": {
     "build": "rig-build build",
     "typecheck": "tsc --noEmit --incremental false"
   },
@@ -21,11 +18,14 @@
     "systray2": "^2.1.4",
     "zod": "^4.6.7"
   },
+  "devDependencies": {
+    "@rig-works/build-tools": "workspace:*"
+  },
   "peerDependencies": {
     "@rig-works/plugin": "workspace:*"
   },
-  "devDependencies": {
-    "@rig-works/build-tools": "workspace:*"
+  "engines": {
+    "node": ">=22.18"
   },
   "rig": {
     "id": "systray",

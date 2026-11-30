@@ -3,16 +3,16 @@
   "version": "0.0.0",
   "description": "Rig kernel: plugin lifecycle, RPC/event bus, service registry, localhost server",
   "license": "MIT",
-  "type": "module",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/plugin"
   },
+  "type": "module",
   "exports": "./src/index.ts",
   "scripts": {
-    "dev": "bun --no-install --watch run src/main.ts",
     "build": "rig-build build",
+    "dev": "bun --no-install --watch run src/main.ts",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
