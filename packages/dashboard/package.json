@@ -1,8 +1,13 @@
 {
   "name": "@rig-works/dashboard",
   "version": "0.0.0",
-  "private": true,
   "description": "Rig plugin: renders declarative plugin UI pages from the shared \"ui\" space (dashboard)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinitytime/rig.git",
+    "directory": "packages/dashboard"
+  },
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": {
