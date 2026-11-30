@@ -8,7 +8,6 @@
   "quoteProps": "as-needed",
   "trailingComma": "all",
   "semi": false,
-  "sortPackageJson": false,
   "arrowParens": "always",
   "bracketSameLine": false,
   "bracketSpacing": true,
