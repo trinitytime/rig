@@ -7,7 +7,7 @@
   "exports": "./src/index.ts",
   "scripts": {
     "dev": "bun --no-install --watch run src/main.ts",
-    "build": "tsdown src/index.ts --dts && write-publish-package",
+    "build": "rig-build build",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
