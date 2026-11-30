@@ -2,12 +2,12 @@
   "name": "@rig-works/systray",
   "version": "0.0.0",
   "description": "Rig plugin: system tray menu built from the shared \"tray\" space (systray)",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/systray"
   },
-  "license": "MIT",
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": {
