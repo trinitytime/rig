@@ -1,6 +1,6 @@
 {
   "name": "@rig-works/dashboard",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Rig plugin: renders declarative plugin UI pages from the shared \"ui\" space (dashboard)",
   "license": "MIT",
   "repository": {
