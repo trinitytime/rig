@@ -1,6 +1,6 @@
 {
   "name": "@rig-works/systray",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Rig plugin: system tray menu built from the shared \"tray\" space (systray)",
   "license": "MIT",
   "repository": {
