@@ -2,10 +2,10 @@
   "name": "rig-works",
   "version": "0.1.0",
   "description": "Rig: an empty JS plugin host (kernel + backend/frontend plugins)",
+  "type": "module",
   "workspaces": [
     "packages/*"
   ],
-  "type": "module",
   "scripts": {
     "build": "bun run --filter './packages/*' build",
     "bundle": "npm run bundle --workspaces --if-present",

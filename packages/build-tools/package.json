@@ -2,20 +2,20 @@
   "name": "@rig-works/build-tools",
   "version": "0.0.2",
   "description": "Rig 패키지 공통 빌드 도구",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/build-tools"
   },
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
   "bin": {
     "copy-publish-files": "./src/copy-publish-files.ts",
     "rig-build": "./src/cli.ts",
     "write-publish-package": "./src/write-publish-package.ts"
-  },
-  "type": "module",
-  "exports": {
-    ".": "./index.ts"
   },
   "scripts": {
     "build": "rig-build build"

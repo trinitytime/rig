@@ -2,12 +2,12 @@
   "name": "@rig-works/plugin",
   "version": "0.0.0",
   "description": "Rig kernel: plugin lifecycle, RPC/event bus, service registry, localhost server",
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/plugin"
   },
+  "license": "MIT",
   "type": "module",
   "exports": "./src/index.ts",
   "scripts": {

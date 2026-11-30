@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "description": "Rig launcher: installs dependencies if needed, then starts core with the bundled bun",
+  "type": "module",
   "bin": {
     "rig": "launcher.mjs"
   },
-  "type": "module",
   "scripts": {
     "build:bundle": "bun run scripts/bundle-package.ts"
   }
