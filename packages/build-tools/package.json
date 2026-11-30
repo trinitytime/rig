@@ -15,7 +15,7 @@
   },
   "type": "module",
   "exports": {
-    ".": "./index.ts"
+    ".": "./src/index.ts"
   },
   "scripts": {
     "build": "rig-build build"
