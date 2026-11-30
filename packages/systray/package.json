@@ -4,7 +4,7 @@
   "description": "Rig plugin: system tray menu built from the shared \"tray\" space (systray)",
   "license": "MIT",
   "type": "module",
-    "repository": {
+  "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
     "directory": "packages/systray"
@@ -27,7 +27,6 @@
   "devDependencies": {
     "@rig-works/build-tools": "workspace:*"
   },
-  "files": ["assets"],
   "rig": {
     "id": "systray",
     "displayName": "Systray",
