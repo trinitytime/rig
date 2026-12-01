@@ -12,7 +12,7 @@ export type Config = z.infer<typeof configSchema>
 
 /** 현재 폴더의 config.json을 읽는다 (처음 실행에는 RIG_HOME이 아직 없다). 파일이 없으면 빈 설정이고, 내용이 잘못되면 던진다. */
 export function readConfig(): Config {
-  const file = path.join(process.cwd(), 'config.json')
+  const file = path.join(process.cwd(), 'rig.config.json')
   if (!fs.existsSync(file)) return {}
   try {
     return configSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
