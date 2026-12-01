@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 
@@ -16,10 +16,9 @@ function create(name?: string) {
     process.exit(1)
   }
   mkdirSync(rigDir, { recursive: true })
-  // shortcut: 버전을 latest로 둔다, plugin 패키지의 버전을 정하면 범위로 바꾼다.
-  const pkg = { private: true, type: 'module', dependencies: { '@rig-works/plugin': 'latest' } }
   const cwd = dirname(rigDir)
-  writeFileSync(join(cwd, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
+  // shortcut: 소스 기준 경로라서 빌드 결과(dist)에서는 assets를 찾지 못한다, 배포 빌드에 assets 복사를 넣을 때 경로를 맞춘다.
+  copyFileSync(new URL('../assets/package.json.template', import.meta.url), join(cwd, 'package.json'))
   console.log(`작업 공간을 만들었습니다: ${rigDir}`)
   // Windows에서는 npm이 .cmd라서 shell이 필요하다.
   const r = spawnSync('npm', ['install'], { cwd, stdio: 'inherit', shell: process.platform === 'win32' })

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rig-works/plugin": "latest",
+    "@rig-works/dashboard": "latest",
+    "@rig-works/systray": "latest"
+  }
+}
