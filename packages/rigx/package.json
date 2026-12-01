@@ -1,0 +1,27 @@
+{
+  "name": "rigx",
+  "version": "0.0.0",
+  "description": "Rig launcher: installs dependencies if needed, then starts core with the bundled bun",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trinitytime/rig.git",
+    "directory": "packages/rigx"
+  },
+  "bin": {
+    "rigx": "./src/cli.ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "rig-build build"
+  },
+  "devDependencies": {
+    "@rig-works/build-tools": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

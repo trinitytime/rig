@@ -1,0 +1,8 @@
+{
+  "port": 7440,
+  "plugins":{
+    "plugin": true,
+    "dashboard": true,
+    "systray": true
+  }
+}
