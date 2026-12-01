@@ -45,7 +45,7 @@ async function loadPlugins(loader: PluginLoader, config: Config) {
   for (const s of statuses) console.log(`[rig] plugin ${s.id}: ${s.state}${s.error ? ` (${s.error})` : ''}`)
 }
 
-async function main() {
+export async function startRig() {
   const loader = new PluginLoader()
   let server: Server | undefined
   const config = readConfig()
@@ -53,5 +53,3 @@ async function main() {
   server = await serve(loader, host, port)
   await loadPlugins(loader, config)
 }
-
-await main()

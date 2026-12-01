@@ -12,7 +12,7 @@
   "exports": "./src/index.ts",
   "scripts": {
     "build": "rig-build build",
-    "dev": "bun --no-install --watch run src/main.ts",
+    "dev": "bun --no-install --watch -e \"import { startRig } from \\\"./src/main.ts\\\"; await startRig()\"",
     "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
