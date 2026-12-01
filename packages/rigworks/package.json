@@ -1,15 +1,15 @@
 {
-  "name": "rigx",
-  "version": "0.0.0",
+  "name": "rigworks",
+  "version": "0.0.1",
   "description": "Rig launcher: installs dependencies if needed, then starts core with the bundled bun",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/trinitytime/rig.git",
-    "directory": "packages/rigx"
+    "directory": "packages/rigworks"
   },
   "bin": {
-    "rigx": "./src/cli.ts"
+    "rigworks": "./src/cli.ts"
   },
   "type": "module",
   "exports": {

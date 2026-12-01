@@ -34,10 +34,10 @@ function run(cmd, args) {
   if (r.status !== 0) process.exit(r.status ?? 1)
 }
 
-// rigx create <name>: <name> 폴더 안에 .rig 폴더를 만든다. 이 폴더가 rig 작업 공간이다.
+// rigworks create <name>: <name> 폴더 안에 .rig 폴더를 만든다. 이 폴더가 rig 작업 공간이다.
 function create(name) {
   if (!name) {
-    console.error('사용법: rigx create <name>')
+    console.error('사용법: rigworks create <name>')
     process.exit(1)
   }
   const rigDir = join(resolve(name), '.rig')

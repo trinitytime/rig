@@ -2,7 +2,7 @@ import { clean, copy, defineBuild, job, json, on, run, set, workspaceDeps } from
 
 const packageJson = {
   bin: {
-    rigx: './lib/cli.mjs',
+    rigworks: './lib/cli.mjs',
   },
   files: ['./lib/cli.mjs', 'assets'],
   scripts: null,
