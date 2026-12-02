@@ -30,7 +30,7 @@
   "rig": {
     "id": "dashboard",
     "displayName": "Dashboard",
-    "entry": "src/index.js",
+    "entry": "src/index.ts",
     "requires": []
   }
 }
