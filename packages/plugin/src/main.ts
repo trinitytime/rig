@@ -1,5 +1,6 @@
 import { type Config, readConfig } from './config.ts'
 import { initInstalledPlugins } from './pages/installed-plugins/index.ts'
+import { installDefaults } from './plugin/defaults.ts'
 import { PluginLoader } from './plugin/loader.ts'
 import { loadInstalled } from './plugin/registry.ts'
 import { DEFAULT_HOST, resolvePort, startServer } from './server.ts'
@@ -39,8 +40,9 @@ function init(loader: PluginLoader, config: Config, getServer: () => Server | un
 // 서버 구동
 const serve = (loader: PluginLoader, host: string, port: number) => startServer({ loader, host, port })
 
-// 플러그인 로드: 서버가 완전히 뜬 뒤에 한다 (로드 중에도 /health 등에 응답하고, 플러그인 API는 로드되는 대로 열린다).
+// 플러그인 로드: 설정에 적힌 기본 플러그인 중 없는 것을 먼저 설치한다. 서버가 완전히 뜬 뒤에 한다 (로드 중에도 /health 등에 응답하고, 플러그인 API는 로드되는 대로 열린다).
 async function loadPlugins(loader: PluginLoader, config: Config) {
+  await installDefaults(config)
   const statuses = await loader.loadAll(loadInstalled(config))
   for (const s of statuses) console.log(`[rig] plugin ${s.id}: ${s.state}${s.error ? ` (${s.error})` : ''}`)
 }
