@@ -66,8 +66,8 @@ function packageRoot(dir: string): string {
   throw new Error('package.json not found in the archive')
 }
 
-/** 압축 파일을 플러그인 설치 경로(<RIG_HOME>/plugins/node_modules/<id>)에 풀고 운영 의존 모듈을 설치해 설치 목록에 (꺼진 상태로) 추가한다. */
-export async function addFromArchive(config: Config, file: string): Promise<PluginManifest> {
+/** 압축 파일을 플러그인 설치 경로(<RIG_HOME>/plugins/node_modules/<id>)에 풀고 운영 의존 모듈을 설치해 설치 목록에 (기본은 꺼진 상태로) 추가한다. */
+export async function addFromArchive(config: Config, file: string, enabled = false): Promise<PluginManifest> {
   if (!path.isAbsolute(file) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) throw new Error('archive file not found')
   const plugins = path.join(rigHome(), 'plugins')
   fs.mkdirSync(path.join(plugins, 'node_modules'), { recursive: true })
@@ -83,7 +83,7 @@ export async function addFromArchive(config: Config, file: string): Promise<Plug
     fs.renameSync(root, target)
     dest = target // 지우는 것은 우리가 방금 옮긴 폴더뿐이다
     await npmInstall(dest)
-    addInstalled(config, { id: m.id, source: 'user', enabled: false })
+    addInstalled(config, { id: m.id, source: 'user', enabled })
     return m
   } catch (e) {
     if (dest) fs.rmSync(dest, { recursive: true, force: true }) // 반쯤 설치된 폴더를 남기지 않는다
