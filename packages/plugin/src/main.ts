@@ -1,4 +1,5 @@
 import { type Config, readConfig } from './config.ts'
+import { initInstallPlugin } from './pages/install-plugin/index.ts'
 import { initInstalledPlugins } from './pages/installed-plugins/index.ts'
 import { installDefaults } from './plugin/defaults.ts'
 import { PluginLoader } from './plugin/loader.ts'
@@ -34,6 +35,7 @@ function init(loader: PluginLoader, config: Config, getServer: () => Server | un
   loader.shared.set('core', 'http', 'host', host, () => () => {})
   loader.shared.set('core', 'http', 'port', port, () => () => {})
   initInstalledPlugins(loader, config)
+  initInstallPlugin(loader, config)
   return { host, port }
 }
 
