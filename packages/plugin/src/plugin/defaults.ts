@@ -23,7 +23,8 @@ const npmSchema = z.object({ dist: z.object({ tarball: httpsUrl, integrity: z.st
 /** 플러그인 작성자가 올리는 manifest.json. */
 const manifestSchema = z.object({ id: pluginIdSchema, archive: httpsUrl, sha256: z.string().regex(/^[0-9a-f]{64}$/i) })
 
-type Entry = z.infer<typeof registrySchema>[number]
+export type RegistryEntry = z.infer<typeof registrySchema>[number]
+type Entry = RegistryEntry
 /** 내려받을 압축 파일과 그 해시. */
 type Source = { url: string; algorithm: 'sha512' | 'sha256'; encoding: 'base64' | 'hex'; digest: string }
 
@@ -73,6 +74,13 @@ async function installFrom(config: Config, source: Source, enabled: boolean) {
   }
 }
 
+/** 플러그인 목록(rig-registry)을 가져온다. */
+export const fetchRegistry = async () => registrySchema.parse(await fetchJson(REGISTRY_URL))
+
+/** 목록의 한 항목을 내려받아 설치한다. */
+export const installFromRegistry = async (config: Config, entry: RegistryEntry, enabled: boolean) =>
+  installFrom(config, await resolveSource(entry), enabled)
+
 /**
  * 설정 파일의 plugins에 적힌 플러그인 중 설치되지 않은 것을 플러그인 목록(rig-registry)에서 찾아 내려받아 설치한다.
  * 값이 true면 켠 상태로 설치한다. 한 플러그인이 실패해도 나머지는 계속하고, 실패는 로그로만 남긴다.
@@ -86,7 +94,7 @@ export async function installDefaults(config: Config) {
 
   let registry: z.infer<typeof registrySchema>
   try {
-    registry = registrySchema.parse(await fetchJson(REGISTRY_URL))
+    registry = await fetchRegistry()
   } catch (e) {
     console.warn(`[rig] cannot read the plugin registry: ${message(e)}`)
     return
@@ -98,7 +106,7 @@ export async function installDefaults(config: Config) {
       continue
     }
     try {
-      await installFrom(config, await resolveSource(entry), enabled)
+      await installFromRegistry(config, entry, enabled)
       console.log(`[rig] installed plugin ${id}`)
     } catch (e) {
       console.warn(`[rig] cannot install plugin "${id}": ${message(e)}`)
