@@ -14,7 +14,7 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
  * 목록은 시작할 때와 새로고침을 누를 때 다시 가져온다.
  */
 export function initInstallPlugin(loader: PluginLoader, config: Config) {
-  loader.shared.set('core', 'dashboard:menu', KEY, { name: 'Install plugin', page: KEY, order: 110 }, noTrack)
+  loader.shared.set('core', 'dashboard:menu', KEY, { name: 'Community plugins', page: KEY, order: 110 }, noTrack)
 
   const state: InstallState = { loading: false }
   const show = () => {

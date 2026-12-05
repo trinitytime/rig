@@ -28,7 +28,7 @@ const entryRow = (e: RegistryEntry, installed: boolean, s: InstallState) => ({
 /** rig-registry 목록을 보여줄 화면 JSON을 만든다. */
 export function installPluginPage(s: InstallState, installedIds: Set<string>) {
   return {
-    title: 'Install plugin',
+    title: 'Community plugins',
     description: 'rig-registry의 플러그인 목록입니다. 설치해도 켜지지 않습니다.',
     items: [
       { type: 'button', id: 'refresh', text: s.loading ? '불러오는 중...' : '새로고침', disabled: s.loading },
