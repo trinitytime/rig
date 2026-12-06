@@ -16,7 +16,13 @@ const DOWNLOAD_TIMEOUT_MS = 120_000
 const httpsUrl = z.url({ protocol: /^https$/ })
 /** community-plugins.json의 한 항목 (npm과 manifest 중 하나). 모르는 필드는 버린다. */
 const registrySchema = z.array(
-  z.object({ id: pluginIdSchema, npm: z.string().optional(), manifest: httpsUrl.optional() }),
+  z.object({
+    id: pluginIdSchema,
+    npm: z.string().optional(),
+    manifest: httpsUrl.optional(),
+    author: z.string().optional(),
+    description: z.string().optional(),
+  }),
 )
 /** npm 레지스트리의 최신 버전 응답에서 쓰는 부분. */
 const npmSchema = z.object({ dist: z.object({ tarball: httpsUrl, integrity: z.string().startsWith('sha512-') }) })
