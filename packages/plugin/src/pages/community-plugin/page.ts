@@ -12,7 +12,8 @@ export type InstallState = {
 const entryRow = (e: RegistryEntry, installed: boolean, s: InstallState) => ({
   type: 'row',
   label: e.id,
-  meta: e.npm ? `npm · ${e.npm}` : 'manifest',
+  meta: e.author,
+  description: e.description,
   items: installed
     ? [{ type: 'badge', text: '설치됨', tone: 'success' }]
     : [

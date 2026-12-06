@@ -4,7 +4,7 @@ import type { PluginLoader } from '../../plugin/loader.ts'
 import { loadInstalled } from '../../plugin/registry.ts'
 import { type InstallState, installPluginPage } from './page.ts'
 
-const KEY = 'install-plugin'
+const KEY = 'community-plugin'
 const noTrack = () => () => {} // 코어는 프로세스와 수명이 같아 shared 해제 함수는 필요 없다.
 
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))

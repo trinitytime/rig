@@ -1,5 +1,5 @@
 import { type Config, readConfig } from './config.ts'
-import { initInstallPlugin } from './pages/install-plugin/index.ts'
+import { initInstallPlugin } from './pages/community-plugin/index.ts'
 import { initInstalledPlugins } from './pages/installed-plugins/index.ts'
 import { installDefaults } from './plugin/defaults.ts'
 import { PluginLoader } from './plugin/loader.ts'
