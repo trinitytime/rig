@@ -1,6 +1,6 @@
 {
   "name": "@rig-works/plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rig kernel: plugin lifecycle, RPC/event bus, service registry, localhost server",
   "license": "MIT",
   "repository": {
