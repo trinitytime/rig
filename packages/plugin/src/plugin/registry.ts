@@ -34,31 +34,37 @@ export type InstalledPlugins = z.infer<typeof installedPluginsSchema>
 const installedFile = () => path.join(rigHome(), 'data', 'core', 'installed-plugins.json')
 
 /**
- * 목록 파일이 있으면 그것만 읽고 설정 파일의 plugins는 무시한다.
- * 없으면 플러그인을 탐색해 목록을 만들고(활성 여부는 설정 파일의 plugins, 적혀 있지 않으면 비활성) 파일로 저장한다.
+ * 목록 파일이 있으면 그것을 따르고 설정 파일의 plugins는 무시한다. 다만 탐색에서 찾았는데 목록에 없는 플러그인
+ * (예: 목록이 만들어진 뒤 폴더로 들어온 것)은 꺼진 상태로 덧붙여 저장한다. 없으면 어디에도 나오지 않고 설치 버튼만 남는다.
+ * 파일이 없으면 탐색해 목록을 만들고(활성 여부는 설정 파일의 plugins, 적혀 있지 않으면 비활성) 저장한다.
  */
 export function loadInstalled(config: Config): InstalledPlugins {
   const file = installedFile()
+  let list: InstalledPlugins | undefined
   if (fs.existsSync(file)) {
     try {
-      return installedPluginsSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
+      list = installedPluginsSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
     } catch (e) {
       throw new Error(`invalid ${file}: ${e instanceof Error ? e.message : e}`)
     }
   }
-  const list: InstalledPlugins = discoverPlugins().plugins.flatMap((p) =>
-    p.source === 'custom' ? [] : [{ id: p.manifest.id, source: p.source, enabled: config.plugins?.[p.manifest.id] ?? false }],
+  const have = new Set(list?.map((i) => i.id))
+  const found: InstalledPlugins = discoverPlugins(list?.flatMap((i) => (i.source === 'custom' ? [i.path] : [])) ?? []).plugins.flatMap((p) =>
+    p.source === 'custom' || have.has(p.manifest.id)
+      ? []
+      : [{ id: p.manifest.id, source: p.source, enabled: list ? false : (config.plugins?.[p.manifest.id] ?? false) }],
   )
+  if (list && !found.length) return list
+  const next = [...(list ?? []), ...found]
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(file, JSON.stringify(list, null, 2))
-  return list
+  fs.writeFileSync(file, JSON.stringify(next, null, 2))
+  return next
 }
 
-/** 설치 목록 끝에 한 건을 더해 저장한다. 같은 id가 이미 있으면 던진다. */
+/** 설치 목록 끝에 한 건을 더해 저장한다. 같은 id가 있으면 대체한다 (방금 설치한 폴더를 loadInstalled가 먼저 덧붙였을 수 있다). 중복 설치 검사는 호출하는 쪽(assertNew)이 한다. */
 export function addInstalled(config: Config, entry: InstalledPlugin): InstalledPlugins {
   const list = loadInstalled(config)
-  if (list.some((i) => i.id === entry.id)) throw new Error(`plugin "${entry.id}" is already installed`)
-  const next = [...list, entry]
+  const next = [...list.filter((i) => i.id !== entry.id), entry]
   fs.writeFileSync(installedFile(), JSON.stringify(next, null, 2))
   return next
 }

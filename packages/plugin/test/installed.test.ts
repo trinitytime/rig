@@ -32,3 +32,11 @@ test("목록 파일이 없으면 탐색해 만들고 설정의 활성 여부를 
   expect(fs.existsSync(path.join(home, "data", "core", "installed-plugins.json"))).toBe(true);
   expect(loadInstalled({ plugins: { systray: true } }).find((p) => p.id === "systray")?.enabled).toBe(false);
 });
+
+test("목록 파일에 없는 플러그인이 탐색에 잡히면 꺼진 상태로 덧붙여 저장한다", () => {
+  const file = path.join(home, "data", "core", "installed-plugins.json");
+  fs.writeFileSync(file, "[]");
+  const list = loadInstalled({ plugins: { systray: true } });
+  expect(list.find((p) => p.id === "systray")).toEqual({ id: "systray", source: "builtin", enabled: false });
+  expect(JSON.parse(fs.readFileSync(file, "utf8"))).toEqual(list);
+});
